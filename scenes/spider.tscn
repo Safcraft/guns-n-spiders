@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://c8qinfsn2n4h3"]
+
+[ext_resource type="Script" uid="uid://xh4hqqg7hafj" path="res://scripts/spider.gd" id="1_algeo"]
+[ext_resource type="Texture2D" uid="uid://c64vbcdgurwo1" path="res://assets/sprites/spider.png" id="1_c7em6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c7em6"]
+atlas = ExtResource("1_c7em6")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_algeo"]
+atlas = ExtResource("1_c7em6")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k5hg5"]
+atlas = ExtResource("1_c7em6")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d613k"]
+atlas = ExtResource("1_c7em6")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_evcmw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c7em6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_algeo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k5hg5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d613k")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_algeo"]
+radius = 16.0
+height = 32.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_txxy0"]
+radius = 8.0
+height = 22.0
+
+[node name="Spider" type="CharacterBody2D" unique_id=358353847]
+z_index = 5
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_algeo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1743550404]
+sprite_frames = SubResource("SpriteFrames_evcmw")
+autoplay = "default"
+
+[node name="shadow" type="AnimatedSprite2D" parent="." unique_id=1789368586]
+modulate = Color(0, 0, 0, 0.15294118)
+z_index = -1
+position = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_evcmw")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=640334572]
+shape = SubResource("CapsuleShape2D_algeo")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=192594447]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=196386933]
+visible = false
+shape = SubResource("CapsuleShape2D_txxy0")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

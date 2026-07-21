@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dek7yy8dd7gg2"]
+
+[ext_resource type="Texture2D" uid="uid://dylfn44oq18cf" path="res://assets/sprites/bullet.png" id="1_mkf8s"]
+[ext_resource type="Script" uid="uid://baaumr5hnlg7v" path="res://scripts/bullet.gd" id="1_y25gk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mkf8s"]
+size = Vector2(2, 3)
+
+[node name="Bullet" type="Area2D" unique_id=706409391]
+z_index = 10
+position = Vector2(-1, -3)
+collision_mask = 3
+script = ExtResource("1_y25gk")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1610690333]
+position = Vector2(17, 3)
+texture = ExtResource("1_mkf8s")
+centered = false
+offset = Vector2(-18, -4)
+region_enabled = true
+region_rect = Rect2(16, 0, 4, 5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=879000856]
+position = Vector2(1, 1.5)
+shape = SubResource("RectangleShape2D_mkf8s")
+
+[node name="Timer" type="Timer" parent="." unique_id=2127000229]
+wait_time = 5.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
